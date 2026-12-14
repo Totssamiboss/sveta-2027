@@ -15,7 +15,7 @@
       --bg-stage-deep: #0D080E;
       --surface-vinyl: #1D1420;
       --surface-velvet: #271B2A;
-      --border-warm: rgba(240, 185, 91, 0.22);
+      --border-warm: rgba(240, 185, 91, 0.24);
       --border-soft: rgba(251, 245, 235, 0.11);
       --ink-cream: #FBF5EB;
       --ink-soft: #CBBAB0;
@@ -59,7 +59,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient floating snowfall / bokeh canvas */
     #ambient-canvas {
       position: fixed;
       inset: 0;
@@ -70,7 +69,7 @@
       opacity: 0.72;
     }
 
-    /* Floating top controls (appear after stage unlock) */
+    /* Floating top audio control */
     .top-bar {
       position: fixed;
       top: 0;
@@ -78,7 +77,7 @@
       right: 0;
       z-index: 40;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       padding: max(12px, env(safe-area-inset-top)) 16px 12px;
       pointer-events: none;
@@ -92,24 +91,18 @@
       transform: translateY(0);
     }
 
-    .top-bar-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      pointer-events: auto;
-    }
-
     .pill-btn {
+      pointer-events: auto;
       appearance: none;
       border: 1px solid var(--border-warm);
-      background: rgba(29, 20, 32, 0.84);
+      background: rgba(29, 20, 32, 0.86);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: var(--ink-cream);
       font-family: var(--font-body);
       font-size: 13px;
       font-weight: 600;
-      padding: 8px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -128,14 +121,10 @@
     }
 
     .pill-btn:focus-visible,
-    button:focus-visible {
+    button:focus-visible,
+    [role="button"]:focus-visible {
       outline: 2px solid var(--gold-spot);
       outline-offset: 3px;
-    }
-
-    .pill-secret {
-      border-color: rgba(240, 185, 91, 0.32);
-      color: var(--gold-spot);
     }
 
     .sound-bars {
@@ -165,7 +154,7 @@
     }
 
     /* =========================================
-       CURTAIN / STAGE INTRO (THE QUIZ BUTTON)
+       STAGE INTRO (THE QUIZ BUTTON)
        ========================================= */
     .stage-intro {
       position: relative;
@@ -182,16 +171,26 @@
 
     .stage-intro.unlocked {
       min-height: auto;
-      padding-top: 86px;
-      padding-bottom: 34px;
+      padding-top: 76px;
+      padding-bottom: 30px;
     }
 
     .intro-kicker {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--gold-spot);
-      letter-spacing: 0.04em;
-      margin: 0 0 12px;
+      letter-spacing: 0.03em;
+      margin: 0 0 14px;
       font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .intro-kicker-year {
+      display: block;
+      margin-top: 3px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+      font-weight: 600;
     }
 
     .intro-title {
@@ -211,7 +210,6 @@
       margin: 0 0 38px;
     }
 
-    /* Tactile Physical Quiz Buzzer + Vinyl Rings */
     .buzzer-stage {
       position: relative;
       width: 224px;
@@ -332,7 +330,7 @@
       z-index: 2;
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 20px 88px;
+      padding: 0 20px 84px;
       display: none;
     }
 
@@ -342,24 +340,18 @@
     }
 
     @keyframes stageFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(22px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .chapter {
-      padding: 46px 0;
+      padding: 44px 0;
       border-top: 1px solid var(--border-soft);
     }
 
     .chapter:first-child {
       border-top: none;
-      padding-top: 12px;
+      padding-top: 10px;
     }
 
     .chapter-heading {
@@ -367,14 +359,14 @@
       font-size: clamp(1.9rem, 6vw, 2.75rem);
       font-weight: 600;
       line-height: 1.1;
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       color: var(--ink-cream);
     }
 
     .chapter-lead {
       color: var(--ink-soft);
       font-size: 1.02rem;
-      margin: 0 0 28px;
+      margin: 0 0 26px;
       max-width: 56ch;
     }
 
@@ -384,7 +376,6 @@
       border: 1px solid var(--border-warm);
       border-radius: var(--radius-lg);
       padding: 26px 24px;
-      position: relative;
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.35);
     }
 
@@ -405,23 +396,123 @@
       font-size: clamp(1.32rem, 4vw, 1.65rem);
       font-style: italic;
       line-height: 1.42;
-      margin: 0 0 18px;
+      margin: 0;
       color: var(--ink-cream);
     }
 
-    .origin-note {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--ink-soft);
-      padding-top: 14px;
-      border-top: 1px solid var(--border-soft);
+    /* =========================================
+       HOLOGRAPHIC FOIL PHOTO CARDS ("ПЕРЕЛИВАШКИ")
+       ========================================= */
+    .holo-wrap {
+      margin-top: 30px;
+      perspective: 1000px;
     }
 
-    /* Chapter 2: Asymmetric Editorial Stats */
+    .holo-card {
+      --mx: 50%;
+      --my: 50%;
+      --rx: 0deg;
+      --ry: 0deg;
+      position: relative;
+      margin: 0 auto;
+      max-width: 390px;
+      border-radius: 22px;
+      padding: 9px;
+      background:
+        linear-gradient(135deg, rgba(240, 185, 91, 0.52), rgba(224, 67, 45, 0.36) 45%, rgba(164, 128, 255, 0.42) 78%, rgba(240, 185, 91, 0.55));
+      box-shadow:
+        0 24px 52px rgba(0, 0, 0, 0.5),
+        0 0 34px rgba(240, 185, 91, 0.14);
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.18s ease-out, box-shadow 0.25s ease;
+      cursor: pointer;
+      will-change: transform;
+    }
+
+    .holo-card.tilted-left {
+      transform: rotate(-1.3deg) rotateX(var(--rx)) rotateY(var(--ry));
+    }
+
+    .holo-card.tilted-right {
+      transform: rotate(1.1deg) rotateX(var(--rx)) rotateY(var(--ry));
+    }
+
+    .holo-inner {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #120B14;
+    }
+
+    .holo-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 14%;
+    }
+
+    /* Iridescent moving foil sheen overlay */
+    .holo-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          circle at var(--mx) var(--my),
+          rgba(255, 245, 214, 0.34) 0%,
+          rgba(240, 185, 91, 0.16) 24%,
+          rgba(196, 132, 252, 0.14) 48%,
+          transparent 72%
+        ),
+        linear-gradient(
+          115deg,
+          transparent 18%,
+          rgba(255, 232, 179, 0.18) 38%,
+          rgba(255, 168, 224, 0.14) 48%,
+          rgba(148, 226, 255, 0.14) 58%,
+          transparent 76%
+        );
+      background-size: 100% 100%, 240% 240%;
+      mix-blend-mode: screen;
+      opacity: 0.78;
+      animation: foilDrift 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes foilDrift {
+      0% { background-position: 0% 0%, 0% 0%; }
+      100% { background-position: 0% 0%, 100% 100%; }
+    }
+
+    .holo-caption {
+      position: relative;
+      padding: 13px 16px 14px;
+      background: linear-gradient(180deg, rgba(24, 15, 27, 0.94), rgba(18, 11, 20, 0.98));
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .zoom-hint {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      color: var(--gold-spot);
+      opacity: 0.88;
+      font-weight: 600;
+    }
+
+    /* =========================================
+       CHAPTER 2: STATS + STAGE PHOTO
+       ========================================= */
     .stats-showcase {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 16px;
     }
 
     .stat-hero-row {
@@ -455,9 +546,9 @@
       margin: 0;
     }
 
-    .stats-pair {
+    .stats-trio {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -465,7 +556,7 @@
       background: rgba(29, 20, 32, 0.85);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 20px 18px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -473,7 +564,7 @@
 
     .stat-tile-num {
       font-family: var(--font-display);
-      font-size: clamp(2.15rem, 6.5vw, 2.9rem);
+      font-size: clamp(2.1rem, 6vw, 2.75rem);
       font-weight: 600;
       line-height: 1;
       color: var(--ink-cream);
@@ -481,50 +572,14 @@
     }
 
     .stat-tile-label {
-      font-size: 13.5px;
+      font-size: 13.2px;
       color: var(--ink-soft);
-      line-height: 1.45;
+      line-height: 1.44;
     }
 
-    /* Interactive 433 MHz Frequency Easter Egg Pill */
-    .signal-pill {
-      margin-top: 6px;
-      align-self: flex-start;
-      appearance: none;
-      border: 1px solid rgba(224, 67, 45, 0.4);
-      background: rgba(224, 67, 45, 0.12);
-      color: #FFB2A6;
-      font-family: var(--font-body);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .signal-pill:hover {
-      background: rgba(224, 67, 45, 0.22);
-    }
-
-    .signal-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--quiz-red);
-      box-shadow: 0 0 10px var(--quiz-red);
-      animation: pulseDot 1.8s ease-in-out infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
-    }
-
-    /* Chapter 3: Chronological Timeline (genuine sequence!) */
+    /* =========================================
+       CHAPTER 3: TIMELINE + LENTICULAR "ПЕРЕЛИВАШКА"
+       ========================================= */
     .timeline {
       list-style: none;
       margin: 0;
@@ -532,7 +587,7 @@
       border-left: 1px solid rgba(240, 185, 91, 0.34);
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 26px;
     }
 
     .timeline-item {
@@ -575,7 +630,151 @@
       color: var(--ink-soft);
     }
 
-    /* Chapter 4: Sveta's Warm Quotes (Liner Notes) */
+    /* Interactive Lenticular Card ("Переливашка" between photo-3 & photo-6) */
+    .lenticular-section {
+      margin-top: 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lenticular-card {
+      --mix: 0;
+      --glare: 20%;
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 22px;
+      padding: 10px;
+      background: linear-gradient(135deg, rgba(240, 185, 91, 0.6), rgba(224, 67, 45, 0.45) 48%, rgba(155, 114, 255, 0.52));
+      box-shadow:
+        0 26px 56px rgba(0, 0, 0, 0.56),
+        0 0 38px rgba(224, 67, 45, 0.16);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    .lenticular-stage {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #0D080E;
+      cursor: ew-resize;
+    }
+
+    .lenticular-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s ease;
+    }
+
+    .lenticular-layer.back {
+      opacity: var(--mix);
+      transform: scale(calc(1.03 - var(--mix) * 0.03));
+    }
+
+    .lenticular-layer.front {
+      opacity: calc(1 - var(--mix));
+      transform: scale(calc(1 + var(--mix) * 0.03));
+    }
+
+    /* Fine vertical lenticular ridges + prismatic glare sweep */
+    .lenticular-ridges {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.045) 0px,
+          rgba(255, 255, 255, 0.045) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        linear-gradient(
+          105deg,
+          transparent calc(var(--glare) - 24%),
+          rgba(255, 236, 178, 0.28) calc(var(--glare) - 6%),
+          rgba(255, 160, 224, 0.22) var(--glare),
+          rgba(130, 220, 255, 0.22) calc(var(--glare) + 7%),
+          transparent calc(var(--glare) + 25%)
+        );
+      mix-blend-mode: screen;
+    }
+
+    .lenticular-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      background: rgba(19, 13, 20, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(240, 185, 91, 0.42);
+      color: var(--gold-spot);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .lenticular-footer {
+      padding: 13px 14px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lenticular-caption {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-cream);
+      text-align: center;
+      min-height: 2.8em;
+      line-height: 1.42;
+    }
+
+    .lenticular-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .flip-btn {
+      appearance: none;
+      border: 1px solid rgba(251, 245, 235, 0.26);
+      background: rgba(19, 13, 20, 0.78);
+      color: var(--ink-cream);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .flip-btn:hover {
+      border-color: var(--gold-spot);
+      background: rgba(29, 20, 32, 0.96);
+    }
+
+    .flip-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* =========================================
+       CHAPTER 4: SVETA'S WARM QUOTES
+       ========================================= */
     .quotes-stack {
       display: flex;
       flex-direction: column;
@@ -604,36 +803,92 @@
       color: var(--ink-muted);
     }
 
-    /* Chapter 5: The Heartfelt Letter */
+    /* =========================================
+       CHAPTER 5: RADIANT PORTRAIT + NEW TOAST
+       ========================================= */
+    .finale-portrait-wrap {
+      margin: 0 auto 28px;
+      max-width: 340px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .finale-portrait-halo {
+      position: relative;
+      border-radius: 170px 170px 24px 24px;
+      overflow: hidden;
+      border: 1px solid rgba(240, 185, 91, 0.42);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.56),
+        0 0 46px rgba(240, 185, 91, 0.18);
+      background: #140D16;
+    }
+
+    .finale-portrait-halo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    .finale-portrait-halo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, transparent 58%, rgba(19, 13, 20, 0.78) 100%),
+        linear-gradient(125deg, rgba(240, 185, 91, 0.18) 0%, transparent 40%, rgba(255, 190, 214, 0.14) 75%, transparent 100%);
+    }
+
+    .finale-portrait-cap {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      z-index: 2;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.25;
+      color: var(--ink-cream);
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+
     .letter-paper {
       background: linear-gradient(180deg, rgba(35, 24, 38, 0.94), rgba(22, 14, 25, 0.98));
       border: 1px solid var(--border-warm);
       border-radius: var(--radius-lg);
-      padding: clamp(26px, 5.5vw, 40px);
+      padding: clamp(26px, 5.5vw, 38px);
       box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
     }
 
     .letter-salutation {
       font-family: var(--font-display);
-      font-size: clamp(1.7rem, 5.2vw, 2.25rem);
+      font-size: clamp(1.75rem, 5.2vw, 2.3rem);
       font-weight: 600;
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       color: var(--gold-spot);
+      line-height: 1.12;
     }
 
     .letter-paper p {
-      margin: 0 0 16px;
+      margin: 0 0 15px;
       font-size: 15.8px;
-      line-height: 1.75;
+      line-height: 1.74;
       color: #F4ECE1;
     }
 
     .letter-paper p:last-of-type {
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .letter-sign {
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid var(--border-soft);
       display: flex;
       justify-content: space-between;
@@ -650,12 +905,6 @@
       line-height: 1.15;
     }
 
-    .sign-role {
-      font-size: 13px;
-      color: var(--ink-soft);
-      margin-top: 3px;
-    }
-
     .sign-date {
       font-size: 13px;
       color: var(--gold-spot);
@@ -663,103 +912,18 @@
     }
 
     /* =========================================
-       SECRET HIDDEN PHOTO VAULT TRIGGER
+       NATIVE FULLSCREEN PHOTO LIGHTBOX
        ========================================= */
-    .secret-colophon {
-      margin-top: 52px;
-      padding-top: 28px;
-      border-top: 1px dashed rgba(240, 185, 91, 0.22);
-      text-align: center;
-    }
-
-    .secret-note {
-      font-size: 14px;
-      color: var(--ink-muted);
-      max-width: 44ch;
-      margin: 0 auto 18px;
-    }
-
-    .vault-trigger {
-      appearance: none;
-      border: 1px solid rgba(240, 185, 91, 0.46);
-      background:
-        radial-gradient(circle at 20% 20%, rgba(240, 185, 91, 0.16), rgba(29, 20, 32, 0.92));
-      color: var(--ink-cream);
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 600;
-      padding: 15px 24px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(240, 185, 91, 0.14);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .vault-trigger:hover {
-      border-color: var(--gold-spot);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 36px rgba(240, 185, 91, 0.24);
-    }
-
-    .vault-trigger:active {
-      transform: scale(0.97);
-    }
-
-    .shutter-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: rgba(240, 185, 91, 0.18);
-      border: 1px solid var(--gold-spot);
-      display: grid;
-      place-items: center;
-      color: var(--gold-spot);
-      flex-shrink: 0;
-    }
-
-    /* Toast notification for 433 MHz Easter Egg */
-    .signal-toast {
-      position: fixed;
-      bottom: max(20px, env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      z-index: 60;
-      background: rgba(29, 20, 32, 0.96);
-      border: 1px solid var(--gold-spot);
-      color: var(--ink-cream);
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 500;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease, transform 0.28s ease;
-      max-width: calc(100vw - 32px);
-      text-align: center;
-    }
-
-    .signal-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* =========================================
-       NATIVE MODAL DIALOG: HIDDEN PHOTO VAULT
-       ========================================= */
-    dialog.vault-dialog {
-      width: min(920px, calc(100vw - 24px));
-      max-height: calc(100dvh - 32px);
+    dialog.lightbox-dialog {
+      width: min(940px, calc(100vw - 20px));
+      max-height: calc(100dvh - 24px);
       margin: auto;
-      padding: 0;
+      padding: 14px;
       border: 1px solid var(--border-warm);
-      border-radius: 24px;
-      background: #171019;
+      border-radius: 20px;
+      background: #100A12;
       color: var(--ink-cream);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
     }
 
     dialog:modal {
@@ -767,40 +931,32 @@
     }
 
     dialog::backdrop {
-      background: rgba(8, 5, 10, 0.82);
+      background: rgba(8, 5, 10, 0.84);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       overflow: hidden;
       overscroll-behavior: contain;
     }
 
-    .vault-inner {
-      padding: clamp(20px, 4vw, 32px);
+    .lightbox-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
 
-    .vault-header {
+    .lightbox-top {
+      width: 100%;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-soft);
-      margin-bottom: 22px;
+      align-items: center;
+      gap: 10px;
     }
 
-    .vault-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.65rem, 4.8vw, 2.25rem);
-      font-weight: 600;
-      line-height: 1.12;
-      margin: 0 0 6px;
+    .lightbox-counter {
+      font-size: 13px;
       color: var(--gold-spot);
-    }
-
-    .vault-subtitle {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink-soft);
+      font-weight: 600;
     }
 
     .close-dialog-btn {
@@ -825,106 +981,6 @@
       border-color: var(--gold-spot);
     }
 
-    /* Curated Film Strip Grid inside the Secret Vault */
-    .film-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .film-frame {
-      margin: 0;
-      background: #211724;
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .film-frame:hover {
-      border-color: var(--gold-spot);
-      transform: translateY(-2px);
-    }
-
-    .film-frame.wide {
-      grid-column: 1 / -1;
-    }
-
-    .film-photo-wrap {
-      position: relative;
-      background: #0D080E;
-      overflow: hidden;
-    }
-
-    .film-photo-wrap img {
-      display: block;
-      width: 100%;
-      height: auto;
-      object-fit: cover;
-    }
-
-    .film-frame:not(.wide) .film-photo-wrap img {
-      aspect-ratio: 3 / 4;
-      object-position: center top;
-    }
-
-    .film-frame.wide .film-photo-wrap img {
-      aspect-ratio: 16 / 10;
-      object-position: center center;
-    }
-
-    .film-caption {
-      padding: 13px 15px 15px;
-      font-size: 13.5px;
-      line-height: 1.48;
-      color: var(--ink-soft);
-    }
-
-    .film-num {
-      display: block;
-      font-size: 11.5px;
-      color: var(--gold-spot);
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-
-    /* Fullscreen Lightbox Dialog */
-    dialog.lightbox-dialog {
-      width: min(960px, calc(100vw - 20px));
-      max-height: calc(100dvh - 24px);
-      margin: auto;
-      padding: 14px;
-      border: 1px solid var(--border-warm);
-      border-radius: 20px;
-      background: #100A12;
-      color: var(--ink-cream);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
-    }
-
-    .lightbox-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .lightbox-top {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lightbox-counter {
-      font-size: 13px;
-      color: var(--gold-spot);
-      font-weight: 600;
-    }
-
     .lightbox-img {
       max-width: 100%;
       max-height: 68dvh;
@@ -940,7 +996,7 @@
       font-size: 14.5px;
       color: var(--ink-soft);
       text-align: center;
-      max-width: 54ch;
+      max-width: 52ch;
     }
 
     .lightbox-nav {
@@ -949,19 +1005,13 @@
       margin-top: 2px;
     }
 
-    /* Mobile tweaks */
-    @media (max-width: 560px) {
-      .stats-pair {
+    @media (max-width: 600px) {
+      .stats-trio {
         grid-template-columns: 1fr;
       }
-      .film-grid {
-        grid-template-columns: 1fr;
-      }
-      .film-frame.wide {
-        grid-column: auto;
-      }
-      .pill-btn span.hide-xs {
-        display: none;
+      .holo-card.tilted-left,
+      .holo-card.tilted-right {
+        transform: none;
       }
     }
 
@@ -981,30 +1031,22 @@
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
-  <!-- Quiet floating bar shown after pressing the buzzer -->
-  <header class="top-bar" id="topBar" aria-label="Управление открыткой">
-    <div class="top-bar-group">
-      <button type="button" class="pill-btn" id="audioToggle" aria-pressed="false" aria-label="Включить или выключить новогоднюю мелодию">
-        <span class="sound-bars" id="soundBars" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-        <span id="audioLabel">Мелодия</span>
-      </button>
-    </div>
-    <div class="top-bar-group">
-      <button type="button" class="pill-btn pill-secret" id="topSecretBtn" aria-label="Открыть секретный фотоархив">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-          <circle cx="12" cy="13" r="4"/>
-        </svg>
-        <span class="hide-xs">Секретная плёнка</span>
-      </button>
-    </div>
+  <!-- Quiet floating audio toggle -->
+  <header class="top-bar" id="topBar" aria-label="Управление звуком">
+    <button type="button" class="pill-btn" id="audioToggle" aria-pressed="false" aria-label="Включить или выключить новогоднюю мелодию">
+      <span class="sound-bars" id="soundBars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span id="audioLabel">Мелодия</span>
+    </button>
   </header>
 
-  <!-- Opening Stage with signature quiz buzzer -->
+  <!-- Opening Stage -->
   <section class="stage-intro" id="stageIntro" aria-label="Начало поздравления">
-    <p class="intro-kicker">Спецвыпуск для Светланы Счастливой · 2026 → 2027</p>
+    <p class="intro-kicker">
+      Спецвыпуск для Светланы Счастливой
+      <span class="intro-kicker-year">2026 → 2027</span>
+    </p>
     <h1 class="intro-title">Наш год в ритме квиза</h1>
     <p class="intro-sub">
       Один год, сотни песен, тысячи пойманных улыбок и одна большая благодарность, которую невозможно уместить в один слайд.
@@ -1014,7 +1056,7 @@
       <div class="vinyl-ring" aria-hidden="true"></div>
       <button type="button" class="quiz-buzzer" id="startBuzzer">
         <span class="buzzer-label">Нажми</span>
-        <span class="buzzer-sub">433 МГц · со звуком</span>
+        <span class="buzzer-sub">со звуком</span>
       </button>
     </div>
 
@@ -1038,10 +1080,21 @@
         <p class="origin-quote">
           «Добрый день, я хочу быть фотографом вашего мероприятия на сегодня. Подскажите, пожалуйста, к какому времени надо подходить, в какое заведение и будут ли пожелания относительно моего внешнего вида :)»
         </p>
-        <p class="origin-note">
-          А вечером того же дня я попросил «минут 10 на обработку — не хочу отправлять сырые снимки». С тех пор прошло почти два года, а желание делать для тебя по-настоящему круто стало только сильнее.
-        </p>
       </article>
+
+      <!-- Integrated Foil Photo #1: Sveta with mic & clicker -->
+      <div class="holo-wrap">
+        <figure class="holo-card tilted-left" data-holo data-photo-index="0" tabindex="0" role="button" aria-label="Открыть фотографию Светы с микрофоном и кликером крупно">
+          <div class="holo-inner">
+            <img src="photos/photo-7.jpg" alt="Света с микрофоном и кликером в тёплом свете гирлянд" width="934" height="1400" loading="lazy">
+            <div class="holo-sheen" aria-hidden="true"></div>
+            <figcaption class="holo-caption">
+              <span>Микрофон, кликер и тот самый тёплый свет, ради которого люди приходят снова.</span>
+              <span class="zoom-hint">Увеличить</span>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
     </section>
 
     <!-- Chapter 2 -->
@@ -1060,7 +1113,7 @@
           </p>
         </div>
 
-        <div class="stats-pair">
+        <div class="stats-trio">
           <div class="stat-tile">
             <div class="stat-tile-num" data-count="216">216</div>
             <div class="stat-tile-label">дней на связи — больше половины года мы делали этот праздник вместе</div>
@@ -1071,17 +1124,23 @@
           </div>
           <div class="stat-tile">
             <div class="stat-tile-num">31+</div>
-            <div class="stat-tile-label">готовый фотоальбом и тысячи кадров, на которых люди по-настоящему счастливы</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-tile-num" data-count="25">25</div>
-            <div class="stat-tile-label">радиокнопок для твоего авторского формата, кликер, ЦУП и перепаянная антенна</div>
-            <button type="button" class="signal-pill" id="signalEgg">
-              <span class="signal-dot" aria-hidden="true"></span>
-              <span>433 МГц · сигнал стабилен</span>
-            </button>
+            <div class="stat-tile-label">готовый фотоальбом и видеоролики — тысячи кадров, на которых люди счастливы</div>
           </div>
         </div>
+      </div>
+
+      <!-- Integrated Foil Photo #2: Sveta spreading arms in hall -->
+      <div class="holo-wrap">
+        <figure class="holo-card tilted-right" data-holo data-photo-index="1" tabindex="0" role="button" aria-label="Открыть фотографию Светы в зале квиза крупно">
+          <div class="holo-inner">
+            <img src="photos/photo-1.jpg" alt="Света с микрофоном раскинула руки в зале Угадай мелодию" width="934" height="1400" loading="lazy">
+            <div class="holo-sheen" aria-hidden="true"></div>
+            <figcaption class="holo-caption">
+              <span>Чистая энергия зала — когда ведущая проживает каждую мелодию вместе с гостями.</span>
+              <span class="zoom-hint">Увеличить</span>
+            </figcaption>
+          </div>
+        </figure>
       </div>
     </section>
 
@@ -1089,7 +1148,7 @@
     <section class="chapter" aria-labelledby="ch3-title">
       <h2 class="chapter-heading" id="ch3-title">Главные аккорды 2025–2026</h2>
       <p class="chapter-lead">
-        Путь от первой съёмки «в стиле 90-х» до собственного кнопочного квиза и полной автоматизации зала.
+        От первой съёмки — к собственному формату и настоящей команде за сценой и в зале.
       </p>
 
       <ol class="timeline">
@@ -1103,9 +1162,9 @@
 
         <li class="timeline-item">
           <div class="timeline-date">Весна 2026</div>
-          <h3 class="timeline-title">Рождение ЦУПа и «человека-осьминога»</h3>
+          <h3 class="timeline-title">Рождение автоматизации</h3>
           <p class="timeline-body">
-            Своя программа Presenter поверх режима докладчика, умный кликер, плавный звук и твоя легендарная фраза про суперспособность успевать снимать, нажимать и ловить свет одновременно.
+            Своя программа Presenter, умный кликер, плавный звук и твоя легендарная фраза про суперспособность успевать снимать, нажимать и ловить свет одновременно.
           </p>
         </li>
 
@@ -1113,18 +1172,39 @@
           <div class="timeline-date">Лето и сентябрь 2026</div>
           <h3 class="timeline-title">Доверие и опора</h3>
           <p class="timeline-body">
-            Твоё «ни пуха, ни пера» перед экзаменами, производственная практика в «Авангарде» под твоим крылом и новые крутые знакомства, которые появились у меня благодаря тебе.
+            Твоё «ни пуха, ни пера» перед экзаменами и новые крутые знакомства, которые появились у меня благодаря тебе.
           </p>
         </li>
 
         <li class="timeline-item">
           <div class="timeline-date">Ноябрь — декабрь 2026</div>
-          <h3 class="timeline-title">Собственный кнопочный формат</h3>
+          <h3 class="timeline-title">Собственный формат</h3>
           <p class="timeline-body">
-            25 кнопок, программа с защитой от «залипающих капитанов», новый пульт с экранчиком, порог громкости, бесшовный QR-ролик и твоё лучшее «Да блииин!! Ты ж гений!!».
+            25 кнопок, суперпрограмма и твоё: «Да блииин!! Ты ж гений!!».
           </p>
         </li>
       </ol>
+
+      <!-- Interactive Lenticular Foil Card ("Переливашка": photo-3 <-> photo-6) -->
+      <div class="lenticular-section">
+        <div class="lenticular-card" id="lenticularCard">
+          <div class="lenticular-stage" id="lenticularStage" role="button" tabindex="0" aria-label="Карточка-переливашка: нажми или проведи, чтобы переключить образ Светы">
+            <span class="lenticular-badge" id="lenticularBadge">Переливашка · Образ 1 из 2</span>
+            <img class="lenticular-layer front" src="photos/photo-3.jpg" alt="Дерзкий и весёлый портрет Светы с микрофоном" width="934" height="1400" loading="lazy">
+            <img class="lenticular-layer back" src="photos/photo-6.jpg" alt="Света в ярком хэллоуинском образе с тыквой" width="934" height="1400" loading="lazy">
+            <div class="lenticular-ridges" aria-hidden="true"></div>
+          </div>
+          <div class="lenticular-footer">
+            <p class="lenticular-caption" id="lenticularCaption">
+              Смелость, самоирония и харизма — главный ингредиент, который не автоматизировать никаким кодом.
+            </p>
+            <div class="lenticular-controls">
+              <button type="button" class="flip-btn" id="flipLenticularBtn">Перевернуть переливашку</button>
+              <button type="button" class="flip-btn" id="zoomLenticularBtn">Открыть крупно</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Chapter 4 -->
@@ -1157,146 +1237,40 @@
       </div>
     </section>
 
-    <!-- Chapter 5 -->
+    <!-- Chapter 5: Radiant Finale Portrait + Fresh Original 2027 Toast -->
     <section class="chapter" aria-labelledby="ch5-title">
+      <figure class="finale-portrait-wrap" data-photo-index="4" tabindex="0" role="button" aria-label="Открыть праздничный портрет Светы крупно">
+        <div class="finale-portrait-halo">
+          <img src="photos/photo-5.jpg" alt="Сияющая Света в чёрном платье с цветами и шарами" width="934" height="1400" loading="lazy">
+          <figcaption class="finale-portrait-cap">Пусть весь твой 2027-й будет таким же ярким</figcaption>
+        </div>
+      </figure>
+
       <div class="letter-paper">
-        <h2 class="letter-salutation" id="ch5-title">Дорогая Света, с наступающим 2027-м!</h2>
+        <h2 class="letter-salutation" id="ch5-title">Включаем 2027-й на полную!</h2>
         <p>
-          Когда я вспоминаю наш 2026 год, первое чувство — огромная, ни с чем не сравнимая благодарность. Ты впустила меня в свой проект, когда я просто пришёл на одну съёмку с камерой, — а сегодня рядом с тобой я вырос и как фотограф, и как видеограф, и как разработчик.
+          Если бы наш уходящий год можно было записать на винил, я бы точно поставил эту пластинку на повтор. Ты — редкий человек, рядом с которым обычные вечера превращаются в настоящий праздник, а самые смелые идеи перестают казаться чем-то невозможным.
         </p>
         <p>
-          Спасибо тебе за то редкое, почти волшебное доверие, с которым ты принимаешь любую мою идею. Не каждый руководитель скажет: «Давай попробуем!», когда ему предлагают писать собственный софт для квиза, автоматизировать кликер и собирать формат с кнопками с нуля. Рядом с тобой не страшно придумывать смелое — потому что ты веришь в людей раньше, чем они сами в себя поверят.
+          Пусть твой 2027-й звучит как любимый хит с самой первой ноты: зал поёт в унисон, новые форматы собирают аншлаги, каждый вечер заряжает драйвом — а после финального раунда тебя всегда ждут тихий уют, близкие люди и то самое внутреннее счастье, от которого никогда не садится батарейка.
         </p>
         <p>
-          Благодаря тебе в моей жизни появились потрясающие знакомства, постоянные заказы, уверенность в себе и дело, на которое всегда идёшь с улыбкой. Ты удивительным образом притягиваешь к себе светлых, живых людей — и полностью оправдываешь свою фамилию: рядом с тобой в зале правда становится счастливее.
-        </p>
-        <p>
-          В новом 2027 году я от всего сердца желаю тебе полных залов, аншлагов на корпоративах и регулярках, благодарных команд, которые поют в унисон, и техники, которая всегда слушается с первого нажатия. Пусть у тебя всегда хватает времени на отдых, на близких и на саму себя — чтобы твоя внутренняя батарейка никогда не садилась, а глаза светились так же ярко, как под светом софитов.
-        </p>
-        <p>
-          Спасибо, что ты есть в моей жизни. Обещаю и дальше ловить твои лучшие моменты в кадре и прикрывать технический тыл. С Новым годом, Света!
+          Сияй, удивляй и влюбляй в себя целые залы — а я рядом с камерой, техникой и готовностью воплотить твою следующую крутую задумку. С Новым годом, Света!
         </p>
 
         <div class="letter-sign">
-          <div>
-            <div class="sign-name">Твой Саша</div>
-            <div class="sign-role">фотограф, техник, разработчик и «человек-осьминог»</div>
-          </div>
+          <div class="sign-name">Твой Саша</div>
           <div class="sign-date">Декабрь 2026</div>
         </div>
       </div>
     </section>
-
-    <!-- Hidden Backstage Photo Supplement -->
-    <footer class="secret-colophon" aria-label="Скрытое дополнение от фотографа">
-      <p class="secret-note">
-        P.S. У хорошего фотографа за кулисами всегда припрятана отдельная плёнка — кадры, на которых ты сама сияешь ярче любого софита.
-      </p>
-      <button type="button" class="vault-trigger" id="openVaultBtn">
-        <span class="shutter-badge" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-            <circle cx="12" cy="13" r="4"/>
-          </svg>
-        </span>
-        <span>Проявить секретную плёнку · 7 кадров</span>
-      </button>
-    </footer>
   </main>
 
-  <!-- Toast for 433 MHz Easter Egg -->
-  <div class="signal-toast" id="signalToast" role="status" aria-live="polite"></div>
-
-  <!-- Secret Hidden Photo Archive Dialog (Native modal with light-dismiss) -->
-  <dialog class="vault-dialog" id="photoVault" closedby="any" aria-labelledby="vaultHeading">
-    <div class="vault-inner">
-      <div class="vault-header">
-        <div>
-          <h2 class="vault-title" id="vaultHeading">Секретная плёнка · Закулисье</h2>
-          <p class="vault-subtitle">Семь моих любимых кадров с тобой в этом году. Нажми на любой, чтобы рассмотреть ближе.</p>
-        </div>
-        <button type="button" class="close-dialog-btn" id="closeVaultBtn" aria-label="Закрыть фотоархив">&times;</button>
-      </div>
-
-      <div class="film-grid" id="filmGrid">
-        <figure class="film-frame wide" data-index="0" tabindex="0" role="button" aria-label="Открыть кадр 1 в полном размере">
-          <div class="film-photo-wrap">
-            <img src="photos/photo-4.jpg" alt="Света на сцене со спины с микрофоном и кликером в лучах софита" width="1400" height="934" fetchpriority="low" loading="lazy">
-          </div>
-          <figcaption class="film-caption">
-            <span class="film-num">Кадр 01</span>
-            Микрофон в правой, кликер в левой, софит за плечами — и весь зал в твоих руках.
-          </figcaption>
-        </figure>
-
-        <figure class="film-frame" data-index="1" tabindex="0" role="button" aria-label="Открыть кадр 2 в полном размере">
-          <div class="film-photo-wrap">
-            <img src="photos/photo-7.jpg" alt="Тёплый портрет Светы с микрофоном и кликером на фоне гирлянд" width="934" height="1400" fetchpriority="low" loading="lazy">
-          </div>
-          <figcaption class="film-caption">
-            <span class="film-num">Кадр 02</span>
-            Тот самый тёплый свет, за которым люди приходят на твои игры снова и снова.
-          </figcaption>
-        </figure>
-
-        <figure class="film-frame" data-index="2" tabindex="0" role="button" aria-label="Открыть кадр 3 в полном размере">
-          <div class="film-photo-wrap">
-            <img src="photos/photo-1.jpg" alt="Света с микрофоном раскинула руки в зале квиза Угадай мелодию" width="934" height="1400" fetchpriority="low" loading="lazy">
-          </div>
-          <figcaption class="film-caption">
-            <span class="film-num">Кадр 03</span>
-            Чистая энергия зала — когда ведущая проживает каждую мелодию вместе с гостями.
-          </figcaption>
-        </figure>
-
-        <figure class="film-frame" data-index="3" tabindex="0" role="button" aria-label="Открыть кадр 4 в полном размере">
-          <div class="film-photo-wrap">
-            <img src="photos/photo-5.jpg" alt="Света в чёрном платье с цветами и шарами I love you" width="934" height="1400" fetchpriority="low" loading="lazy">
-          </div>
-          <figcaption class="film-caption">
-            <span class="film-num">Кадр 04</span>
-            Сияющая, настоящая, окружённая любовью — пусть таким будет весь твой 2027-й.
-          </figcaption>
-        </figure>
-
-        <figure class="film-frame" data-index="4" tabindex="0" role="button" aria-label="Открыть кадр 5 в полном размере">
-          <div class="film-photo-wrap">
-            <img src="photos/photo-3.jpg" alt="Весёлый и дерзкий портрет Светы с микрофоном на игре" width="934" height="1400" fetchpriority="low" loading="lazy">
-          </div>
-          <figcaption class="film-caption">
-            <span class="film-num">Кадр 05</span>
-            Смелость, самоирония и харизма — главный секретный ингредиент, который не автоматизировать никаким кодом.
-          </figcaption>
-        </figure>
-
-        <figure class="film-frame wide" data-index="5" tabindex="0" role="button" aria-label="Открыть кадр 6 в полном размере">
-          <div class="film-photo-wrap">
-            <img src="photos/photo-2.jpg" alt="Света на сцене с победителями команды Приятные люди" width="1400" height="917" fetchpriority="low" loading="lazy">
-          </div>
-          <figcaption class="film-caption">
-            <span class="film-num">Кадр 06</span>
-            «Приятные люди» — это не просто название команды на экране, а весь круг, который ты собираешь вокруг себя.
-          </figcaption>
-        </figure>
-
-        <figure class="film-frame" data-index="6" tabindex="0" role="button" aria-label="Открыть кадр 7 в полном размере">
-          <div class="film-photo-wrap">
-            <img src="photos/photo-6.jpg" alt="Света в ярком хэллоуинском образе на тематическом квизе" width="934" height="1400" fetchpriority="low" loading="lazy">
-          </div>
-          <figcaption class="film-caption">
-            <span class="film-num">Кадр 07</span>
-            Любой образ, любая сцена — всегда на 100% в роли и на 100% своя.
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- Single-Photo Lightbox Dialog -->
+  <!-- Native Fullscreen Photo Lightbox -->
   <dialog class="lightbox-dialog" id="lightboxDialog" closedby="any" aria-label="Просмотр фотографии">
     <div class="lightbox-stage">
       <div class="lightbox-top">
-        <span class="lightbox-counter" id="lightboxCounter">1 / 7</span>
+        <span class="lightbox-counter" id="lightboxCounter">1 / 5</span>
         <button type="button" class="close-dialog-btn" id="closeLightboxBtn" aria-label="Закрыть просмотр">&times;</button>
       </div>
       <img class="lightbox-img" id="lightboxImg" src="" alt="">
@@ -1313,34 +1287,30 @@
       'use strict';
 
       /* =========================================
-         1. WARM WEB AUDIO ENGINE
-            - Quiz button chime on unlock
-            - Gentle music-box holiday waltz loop
-            - Camera shutter click for secret photo vault
+         1. WARM WEB AUDIO ENGINE (KEPT AS LOVED!)
          ========================================= */
       let audioCtx = null;
       let musicPlaying = false;
       let melodyTimer = null;
       let stepIndex = 0;
 
-      // Gentle, cozy winter music-box progression (original warm holiday waltz in F major / D minor)
       const MELODY = [
-        { note: 523.25, bass: 174.61, dur: 0.72 }, // C5 / F3
-        { note: 659.25, bass: null,   dur: 0.36 }, // E5
-        { note: 587.33, bass: null,   dur: 0.36 }, // D5
-        { note: 523.25, bass: 196.00, dur: 0.72 }, // C5 / G3
-        { note: 440.00, bass: null,   dur: 0.72 }, // A4
-        { note: 493.88, bass: 146.83, dur: 0.72 }, // B4 / D3
-        { note: 523.25, bass: null,   dur: 0.36 }, // C5
-        { note: 587.33, bass: null,   dur: 0.36 }, // D5
-        { note: 659.25, bass: 130.81, dur: 1.08 }, // E5 / C3
-        { note: 587.33, bass: null,   dur: 0.36 }, // D5
-        { note: 523.25, bass: 174.61, dur: 0.72 }, // C5 / F3
-        { note: 440.00, bass: null,   dur: 0.36 }, // A4
-        { note: 392.00, bass: null,   dur: 0.36 }, // G4
-        { note: 440.00, bass: 233.08, dur: 0.72 }, // A4 / Bb3
-        { note: 523.25, bass: null,   dur: 0.72 }, // C5
-        { note: 440.00, bass: 174.61, dur: 1.44 }  // A4 / F3
+        { note: 523.25, bass: 174.61, dur: 0.72 },
+        { note: 659.25, bass: null,   dur: 0.36 },
+        { note: 587.33, bass: null,   dur: 0.36 },
+        { note: 523.25, bass: 196.00, dur: 0.72 },
+        { note: 440.00, bass: null,   dur: 0.72 },
+        { note: 493.88, bass: 146.83, dur: 0.72 },
+        { note: 523.25, bass: null,   dur: 0.36 },
+        { note: 587.33, bass: null,   dur: 0.36 },
+        { note: 659.25, bass: 130.81, dur: 1.08 },
+        { note: 587.33, bass: null,   dur: 0.36 },
+        { note: 523.25, bass: 174.61, dur: 0.72 },
+        { note: 440.00, bass: null,   dur: 0.36 },
+        { note: 392.00, bass: null,   dur: 0.36 },
+        { note: 440.00, bass: 233.08, dur: 0.72 },
+        { note: 523.25, bass: null,   dur: 0.72 },
+        { note: 440.00, bass: 174.61, dur: 1.44 }
       ];
 
       function ensureAudio() {
@@ -1376,42 +1346,18 @@
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime;
-        // Crisp quiz-show warm major arpeggio
         playBellTone(523.25, now, 0.45, 0.14, 'triangle');
         playBellTone(659.25, now + 0.08, 0.50, 0.14, 'triangle');
         playBellTone(783.99, now + 0.16, 0.65, 0.15, 'sine');
         playBellTone(1046.5, now + 0.25, 0.95, 0.12, 'sine');
       }
 
-      function playShutterSound() {
+      function playSoftSparkle() {
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime;
-        // Short mechanical camera shutter click + tiny golden shimmer
-        const bufferSize = Math.floor(ctx.sampleRate * 0.055);
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.22));
-        }
-        const noise = ctx.createBufferSource();
-        noise.buffer = buffer;
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(2100, now);
-
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
-
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-        noise.start(now);
-
-        playBellTone(880, now + 0.05, 0.45, 0.055, 'sine');
-        playBellTone(1318.5, now + 0.11, 0.55, 0.045, 'sine');
+        playBellTone(880, now, 0.26, 0.055, 'sine');
+        playBellTone(1174.66, now + 0.06, 0.34, 0.045, 'sine');
       }
 
       function scheduleNextNote() {
@@ -1420,7 +1366,6 @@
         stepIndex += 1;
 
         const now = audioCtx.currentTime;
-        // Music-box melody + soft octave harmonic
         playBellTone(item.note, now, Math.max(0.75, item.dur * 1.4), 0.048, 'sine');
         playBellTone(item.note * 2, now, 0.35, 0.014, 'sine');
         if (item.bass) {
@@ -1464,8 +1409,7 @@
 
       function animateNumbers() {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const nodes = document.querySelectorAll('[data-count]');
-        nodes.forEach((el) => {
+        document.querySelectorAll('[data-count]').forEach((el) => {
           const target = Number(el.getAttribute('data-count'));
           if (reduced || !target) return;
           const duration = 1150;
@@ -1473,8 +1417,7 @@
           function tick(now) {
             const p = Math.min(1, (now - start) / duration);
             const eased = 1 - Math.pow(1 - p, 3);
-            const val = Math.round(target * eased);
-            el.textContent = val.toLocaleString('ru-RU');
+            el.textContent = Math.round(target * eased).toLocaleString('ru-RU');
             if (p < 1) requestAnimationFrame(tick);
           }
           requestAnimationFrame(tick);
@@ -1495,44 +1438,109 @@
       });
 
       /* =========================================
-         3. 433 MHZ EASTER EGG TOAST
+         3. HOLOGRAPHIC FOIL TILT ON PHOTO CARDS
          ========================================= */
-      const signalEgg = document.getElementById('signalEgg');
-      const signalToast = document.getElementById('signalToast');
-      let toastTimer = null;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      signalEgg.addEventListener('click', () => {
-        const ctx = ensureAudio();
-        if (ctx) {
-          playBellTone(987.77, ctx.currentTime, 0.25, 0.08, 'triangle');
-          playBellTone(1318.51, ctx.currentTime + 0.08, 0.35, 0.08, 'sine');
-        }
-        signalToast.textContent = 'Сигнал 433 МГц пойман! Секретная плёнка с твоими фото спрятана в самом конце открытки.';
-        signalToast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => {
-          signalToast.classList.remove('show');
-        }, 3800);
-      });
+      if (!prefersReduced) {
+        document.querySelectorAll('[data-holo]').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+            card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+            card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+            card.style.setProperty('--rx', `${((0.5 - py) * 9).toFixed(2)}deg`);
+            card.style.setProperty('--ry', `${((px - 0.5) * 9).toFixed(2)}deg`);
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.setProperty('--mx', '50%');
+            card.style.setProperty('--my', '50%');
+            card.style.setProperty('--rx', '0deg');
+            card.style.setProperty('--ry', '0deg');
+          });
+        });
+      }
 
       /* =========================================
-         4. SECRET PHOTO VAULT & LIGHTBOX DIALOGS
-            Using native <dialog closedby="any"> + Safari fallback
+         4. INTERACTIVE LENTICULAR "ПЕРЕЛИВАШКА"
+            (Smooth flip + pointer drag shimmer between photo-3 & photo-6)
          ========================================= */
-      const PHOTOS = [
-        { src: 'photos/photo-4.jpg', alt: 'Света на сцене со спины с микрофоном и кликером в лучах софита', cap: 'Микрофон в правой, кликер в левой, софит за плечами — и весь зал в твоих руках.' },
-        { src: 'photos/photo-7.jpg', alt: 'Тёплый портрет Светы с микрофоном и кликером на фоне гирлянд', cap: 'Тот самый тёплый свет, за которым люди приходят на твои игры снова и снова.' },
-        { src: 'photos/photo-1.jpg', alt: 'Света с микрофоном раскинула руки в зале квиза Угадай мелодию', cap: 'Чистая энергия зала — когда ведущая проживает каждую мелодию вместе с гостями.' },
-        { src: 'photos/photo-5.jpg', alt: 'Света в чёрном платье с цветами и шарами I love you', cap: 'Сияющая, настоящая, окружённая любовью — пусть таким будет весь твой 2027-й.' },
-        { src: 'photos/photo-3.jpg', alt: 'Весёлый и дерзкий портрет Светы с микрофоном на игре', cap: 'Смелость, самоирония и харизма — главный секретный ингредиент, который не автоматизировать никаким кодом.' },
-        { src: 'photos/photo-2.jpg', alt: 'Света на сцене с победителями команды Приятные люди', cap: '«Приятные люди» — это не просто название команды на экране, а весь круг, который ты собираешь вокруг себя.' },
-        { src: 'photos/photo-6.jpg', alt: 'Света в ярком хэллоуинском образе на тематическом квизе', cap: 'Любой образ, любая сцена — всегда на 100% в роли и на 100% своя.' }
+      const lenticularCard = document.getElementById('lenticularCard');
+      const lenticularStage = document.getElementById('lenticularStage');
+      const lenticularBadge = document.getElementById('lenticularBadge');
+      const lenticularCaption = document.getElementById('lenticularCaption');
+      const flipLenticularBtn = document.getElementById('flipLenticularBtn');
+      const zoomLenticularBtn = document.getElementById('zoomLenticularBtn');
+
+      const LENTICULAR_STATES = [
+        {
+          badge: 'Переливашка · Образ 1 из 2',
+          caption: 'Смелость, самоирония и харизма — главный ингредиент, который не автоматизировать никаким кодом.',
+          photoIndex: 2
+        },
+        {
+          badge: 'Переливашка · Образ 2 из 2',
+          caption: 'Любой образ, любая сцена — всегда на 100% в роли и на 100% своя.',
+          photoIndex: 3
+        }
       ];
 
-      const photoVault = document.getElementById('photoVault');
-      const openVaultBtn = document.getElementById('openVaultBtn');
-      const topSecretBtn = document.getElementById('topSecretBtn');
-      const closeVaultBtn = document.getElementById('closeVaultBtn');
+      let lenticularMode = 0;
+
+      function setLenticularMode(mode, withSound) {
+        lenticularMode = mode ? 1 : 0;
+        lenticularCard.style.setProperty('--mix', String(lenticularMode));
+        lenticularCard.style.setProperty('--glare', lenticularMode ? '78%' : '22%');
+        lenticularBadge.textContent = LENTICULAR_STATES[lenticularMode].badge;
+        lenticularCaption.textContent = LENTICULAR_STATES[lenticularMode].caption;
+        if (withSound) playSoftSparkle();
+      }
+
+      flipLenticularBtn.addEventListener('click', () => {
+        setLenticularMode(1 - lenticularMode, true);
+      });
+
+      lenticularStage.addEventListener('click', () => {
+        setLenticularMode(1 - lenticularMode, true);
+      });
+
+      lenticularStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setLenticularMode(1 - lenticularMode, true);
+        }
+      });
+
+      // Live glare + subtle lenticular scrub when moving finger/mouse horizontally across card
+      if (!prefersReduced) {
+        lenticularStage.addEventListener('pointermove', (e) => {
+          const rect = lenticularStage.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          lenticularCard.style.setProperty('--glare', `${(ratio * 100).toFixed(1)}%`);
+          if (e.pointerType === 'mouse' || e.buttons > 0) {
+            lenticularCard.style.setProperty('--mix', ratio.toFixed(2));
+            const nextState = ratio > 0.5 ? 1 : 0;
+            if (nextState !== lenticularMode) {
+              lenticularMode = nextState;
+              lenticularBadge.textContent = LENTICULAR_STATES[lenticularMode].badge;
+              lenticularCaption.textContent = LENTICULAR_STATES[lenticularMode].caption;
+            }
+          }
+        });
+      }
+
+      /* =========================================
+         5. FULLSCREEN PHOTO LIGHTBOX (5 REMAINING PHOTOS)
+            Native <dialog closedby="any"> + Safari fallback
+         ========================================= */
+      const PHOTOS = [
+        { src: 'photos/photo-7.jpg', alt: 'Света с микрофоном и кликером в тёплом свете гирлянд', cap: 'Микрофон, кликер и тот самый тёплый свет, ради которого люди приходят снова.' },
+        { src: 'photos/photo-1.jpg', alt: 'Света с микрофоном раскинула руки в зале Угадай мелодию', cap: 'Чистая энергия зала — когда ведущая проживает каждую мелодию вместе с гостями.' },
+        { src: 'photos/photo-3.jpg', alt: 'Дерзкий и весёлый портрет Светы с микрофоном', cap: 'Смелость, самоирония и харизма — главный ингредиент, который не автоматизировать никаким кодом.' },
+        { src: 'photos/photo-6.jpg', alt: 'Света в ярком хэллоуинском образе с тыквой', cap: 'Любой образ, любая сцена — всегда на 100% в роли и на 100% своя.' },
+        { src: 'photos/photo-5.jpg', alt: 'Сияющая Света в чёрном платье с цветами и шарами', cap: 'Сияющая, настоящая, окружённая теплом — пусть таким будет весь твой 2027-й.' }
+      ];
 
       const lightboxDialog = document.getElementById('lightboxDialog');
       const lightboxImg = document.getElementById('lightboxImg');
@@ -1544,57 +1552,37 @@
 
       let currentPhotoIndex = 0;
 
-      // Mandatory Safari fallback for <dialog closedby="any">
-      function attachLightDismissFallback(dialog) {
-        if (!('closedBy' in HTMLDialogElement.prototype)) {
-          dialog.addEventListener('click', (event) => {
-            if (event.target !== dialog) return;
-            const rect = dialog.getBoundingClientRect();
-            const isDialogContent = (
-              rect.top <= event.clientY &&
-              event.clientY <= rect.top + rect.height &&
-              rect.left <= event.clientX &&
-              event.clientX <= rect.left + rect.width
-            );
-            if (isDialogContent) return;
-            dialog.close();
-          });
-        }
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        lightboxDialog.addEventListener('click', (event) => {
+          if (event.target !== lightboxDialog) return;
+          const rect = lightboxDialog.getBoundingClientRect();
+          const isDialogContent = (
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width
+          );
+          if (isDialogContent) return;
+          lightboxDialog.close();
+        });
       }
 
-      attachLightDismissFallback(photoVault);
-      attachLightDismissFallback(lightboxDialog);
-
-      function openVault() {
-        playShutterSound();
-        if (!photoVault.open) {
-          photoVault.showModal();
-        }
-      }
-
-      openVaultBtn.addEventListener('click', openVault);
-      topSecretBtn.addEventListener('click', openVault);
-      closeVaultBtn.addEventListener('click', () => photoVault.close());
-
-      function renderLightbox(index) {
+      function openLightbox(index) {
         currentPhotoIndex = (index + PHOTOS.length) % PHOTOS.length;
         const item = PHOTOS[currentPhotoIndex];
         lightboxImg.src = item.src;
         lightboxImg.alt = item.alt;
         lightboxCap.textContent = item.cap;
         lightboxCounter.textContent = `${currentPhotoIndex + 1} / ${PHOTOS.length}`;
+        if (!lightboxDialog.open) {
+          lightboxDialog.showModal();
+        }
       }
 
-      document.querySelectorAll('.film-frame').forEach((frame) => {
-        const trigger = () => {
-          const idx = Number(frame.getAttribute('data-index')) || 0;
-          renderLightbox(idx);
-          if (!lightboxDialog.open) {
-            lightboxDialog.showModal();
-          }
-        };
-        frame.addEventListener('click', trigger);
-        frame.addEventListener('keydown', (e) => {
+      document.querySelectorAll('[data-photo-index]').forEach((el) => {
+        const trigger = () => openLightbox(Number(el.getAttribute('data-photo-index')) || 0);
+        el.addEventListener('click', trigger);
+        el.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             trigger();
@@ -1602,21 +1590,23 @@
         });
       });
 
+      zoomLenticularBtn.addEventListener('click', () => {
+        openLightbox(LENTICULAR_STATES[lenticularMode].photoIndex);
+      });
+
       closeLightboxBtn.addEventListener('click', () => lightboxDialog.close());
-      prevPhotoBtn.addEventListener('click', () => renderLightbox(currentPhotoIndex - 1));
-      nextPhotoBtn.addEventListener('click', () => renderLightbox(currentPhotoIndex + 1));
+      prevPhotoBtn.addEventListener('click', () => openLightbox(currentPhotoIndex - 1));
+      nextPhotoBtn.addEventListener('click', () => openLightbox(currentPhotoIndex + 1));
 
       lightboxDialog.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') renderLightbox(currentPhotoIndex - 1);
-        if (e.key === 'ArrowRight') renderLightbox(currentPhotoIndex + 1);
+        if (e.key === 'ArrowLeft') openLightbox(currentPhotoIndex - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentPhotoIndex + 1);
       });
 
       /* =========================================
-         5. SUBTLE STAGE BOKEH / GOLDEN SNOWFALL
+         6. SUBTLE STAGE BOKEH / GOLDEN SNOWFALL
          ========================================= */
       const canvas = document.getElementById('ambient-canvas');
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
       if (canvas && !prefersReduced) {
         const ctx = canvas.getContext('2d');
         let width = 0;
@@ -1627,14 +1617,14 @@
         function resize() {
           width = canvas.width = window.innerWidth;
           height = canvas.height = window.innerHeight;
-          const count = Math.min(44, Math.max(18, Math.floor(width / 28)));
+          const count = Math.min(42, Math.max(18, Math.floor(width / 28)));
           particles = Array.from({ length: count }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
             r: Math.random() * 2.1 + 0.7,
-            vy: Math.random() * 0.38 + 0.14,
+            vy: Math.random() * 0.36 + 0.14,
             vx: (Math.random() - 0.5) * 0.22,
-            alpha: Math.random() * 0.45 + 0.12,
+            alpha: Math.random() * 0.44 + 0.12,
             warm: Math.random() > 0.35
           }));
         }
@@ -1644,10 +1634,7 @@
           for (const p of particles) {
             p.y += p.vy;
             p.x += p.vx;
-            if (p.y > height + 8) {
-              p.y = -8;
-              p.x = Math.random() * width;
-            }
+            if (p.y > height + 8) { p.y = -8; p.x = Math.random() * width; }
             if (p.x < -8) p.x = width + 8;
             if (p.x > width + 8) p.x = -8;
 
