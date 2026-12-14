@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#130D14">
+  <title>Света, с Новым 2027 годом — Наш год в ритме квиза</title>
+  <meta name="description" content="Личные итоги 2026 года и новогоднее поздравление для Светланы Счастливой от Александра.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-stage: #130D14;
+      --bg-stage-deep: #0D080E;
+      --surface-vinyl: #1D1420;
+      --surface-velvet: #271B2A;
+      --border-warm: rgba(240, 185, 91, 0.22);
+      --border-soft: rgba(251, 245, 235, 0.11);
+      --ink-cream: #FBF5EB;
+      --ink-soft: #CBBAB0;
+      --ink-muted: #988682;
+      --gold-spot: #F0B95B;
+      --gold-glow: rgba(240, 185, 91, 0.28);
+      --quiz-red: #E0432D;
+      --quiz-red-deep: #9F2415;
+      --quiz-red-glow: rgba(224, 67, 45, 0.45);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --max-w: 680px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-stage);
+      color: var(--ink-cream);
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.68;
+      background:
+        radial-gradient(circle at 82% 8%, rgba(240, 185, 91, 0.13), transparent 44%),
+        radial-gradient(circle at 14% 28%, rgba(224, 67, 45, 0.10), transparent 46%),
+        radial-gradient(circle at 50% 92%, rgba(240, 185, 91, 0.08), transparent 50%),
+        var(--bg-stage);
+      color: var(--ink-cream);
+      min-height: 100dvh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient floating snowfall / bokeh canvas */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+    }
+
+    /* Floating top controls (appear after stage unlock) */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .top-bar.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .top-bar-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-warm);
+      background: rgba(29, 20, 32, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ink-cream);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--gold-spot);
+      background: rgba(39, 27, 42, 0.94);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-btn:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--gold-spot);
+      outline-offset: 3px;
+    }
+
+    .pill-secret {
+      border-color: rgba(240, 185, 91, 0.32);
+      color: var(--gold-spot);
+    }
+
+    .sound-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 14px;
+    }
+
+    .sound-bars span {
+      display: block;
+      width: 3px;
+      background: var(--gold-spot);
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .sound-bars.playing span:nth-child(1) { animation: barBounce 0.9s ease-in-out infinite; }
+    .sound-bars.playing span:nth-child(2) { animation: barBounce 0.7s ease-in-out infinite 0.15s; }
+    .sound-bars.playing span:nth-child(3) { animation: barBounce 1.05s ease-in-out infinite 0.3s; }
+
+    @keyframes barBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
+
+    /* =========================================
+       CURTAIN / STAGE INTRO (THE QUIZ BUTTON)
+       ========================================= */
+    .stage-intro {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 22px 44px;
+      transition: min-height 0.75s cubic-bezier(0.22, 1, 0.36, 1), padding 0.75s ease;
+    }
+
+    .stage-intro.unlocked {
+      min-height: auto;
+      padding-top: 86px;
+      padding-bottom: 34px;
+    }
+
+    .intro-kicker {
+      font-size: 14px;
+      color: var(--gold-spot);
+      letter-spacing: 0.04em;
+      margin: 0 0 12px;
+      font-weight: 500;
+    }
+
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8.2vw, 4.4rem);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      margin: 0 0 16px;
+      max-width: 14ch;
+    }
+
+    .intro-sub {
+      color: var(--ink-soft);
+      font-size: clamp(0.98rem, 2.8vw, 1.08rem);
+      max-width: 38ch;
+      margin: 0 0 38px;
+    }
+
+    /* Tactile Physical Quiz Buzzer + Vinyl Rings */
+    .buzzer-stage {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, height 0.65s ease, margin 0.65s ease;
+    }
+
+    .stage-intro.unlocked .buzzer-stage {
+      height: 0;
+      margin-bottom: 0;
+      opacity: 0;
+      transform: scale(0.75);
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .vinyl-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(240, 185, 91, 0.19);
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          transparent 0px,
+          transparent 6px,
+          rgba(251, 245, 235, 0.03) 7px,
+          transparent 8px
+        );
+      animation: vinylSpin 26s linear infinite;
+    }
+
+    .vinyl-ring::after {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1px dashed rgba(240, 185, 91, 0.14);
+    }
+
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .quiz-buzzer {
+      position: relative;
+      z-index: 2;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      border: 3px solid rgba(251, 245, 235, 0.22);
+      background:
+        radial-gradient(circle at 34% 28%, #FF7862 0%, var(--quiz-red) 44%, var(--quiz-red-deep) 100%);
+      color: var(--ink-cream);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow:
+        0 14px 36px var(--quiz-red-glow),
+        0 7px 0 #6C160C,
+        inset 0 2px 8px rgba(255, 238, 224, 0.45);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s ease;
+      font-family: var(--font-body);
+    }
+
+    .quiz-buzzer:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .quiz-buzzer:active,
+    .quiz-buzzer.pressed {
+      transform: translateY(6px) scale(0.97);
+      box-shadow:
+        0 6px 20px var(--quiz-red-glow),
+        0 1px 0 #6C160C,
+        inset 0 2px 6px rgba(255, 238, 224, 0.35);
+    }
+
+    .buzzer-label {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    .buzzer-sub {
+      font-size: 11px;
+      opacity: 0.86;
+      font-weight: 500;
+    }
+
+    .intro-hint {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .stage-intro.unlocked .intro-hint {
+      opacity: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    /* =========================================
+       MAIN WRAPPED EDITORIAL FLOW
+       ========================================= */
+    .wrapped-main {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px 88px;
+      display: none;
+    }
+
+    .wrapped-main.revealed {
+      display: block;
+      animation: stageFadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chapter {
+      padding: 46px 0;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .chapter:first-child {
+      border-top: none;
+      padding-top: 12px;
+    }
+
+    .chapter-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 6vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0 0 18px;
+      color: var(--ink-cream);
+    }
+
+    .chapter-lead {
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+      margin: 0 0 28px;
+      max-width: 56ch;
+    }
+
+    /* Chapter 1: First message memory */
+    .origin-card {
+      background: linear-gradient(155deg, rgba(39, 27, 42, 0.92), rgba(24, 16, 27, 0.94));
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      position: relative;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.35);
+    }
+
+    .origin-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--gold-spot);
+      font-weight: 600;
+    }
+
+    .origin-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 4vw, 1.65rem);
+      font-style: italic;
+      line-height: 1.42;
+      margin: 0 0 18px;
+      color: var(--ink-cream);
+    }
+
+    .origin-note {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* Chapter 2: Asymmetric Editorial Stats */
+    .stats-showcase {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .stat-hero-row {
+      background: linear-gradient(135deg, rgba(224, 67, 45, 0.16), rgba(29, 20, 32, 0.92) 55%);
+      border: 1px solid rgba(224, 67, 45, 0.34);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stat-big-num {
+      font-family: var(--font-display);
+      font-size: clamp(3.3rem, 11vw, 4.9rem);
+      font-weight: 600;
+      line-height: 0.95;
+      color: var(--gold-spot);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink-cream);
+    }
+
+    .stat-desc {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .stats-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-tile {
+      background: rgba(29, 20, 32, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-tile-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 6.5vw, 2.9rem);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink-cream);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-tile-label {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    /* Interactive 433 MHz Frequency Easter Egg Pill */
+    .signal-pill {
+      margin-top: 6px;
+      align-self: flex-start;
+      appearance: none;
+      border: 1px solid rgba(224, 67, 45, 0.4);
+      background: rgba(224, 67, 45, 0.12);
+      color: #FFB2A6;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .signal-pill:hover {
+      background: rgba(224, 67, 45, 0.22);
+    }
+
+    .signal-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--quiz-red);
+      box-shadow: 0 0 10px var(--quiz-red);
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* Chapter 3: Chronological Timeline (genuine sequence!) */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 22px;
+      border-left: 1px solid rgba(240, 185, 91, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -28px;
+      top: 7px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg-stage);
+      border: 2px solid var(--gold-spot);
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .timeline-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-spot);
+      margin-bottom: 4px;
+    }
+
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0 0 6px;
+      color: var(--ink-cream);
+    }
+
+    .timeline-body {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    /* Chapter 4: Sveta's Warm Quotes (Liner Notes) */
+    .quotes-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .liner-quote {
+      margin: 0;
+      padding: 20px 22px;
+      background: rgba(29, 20, 32, 0.72);
+      border-left: 3px solid var(--gold-spot);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .liner-quote p {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.24rem, 3.8vw, 1.46rem);
+      font-style: italic;
+      line-height: 1.38;
+      color: var(--ink-cream);
+    }
+
+    .liner-quote footer {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Chapter 5: The Heartfelt Letter */
+    .letter-paper {
+      background: linear-gradient(180deg, rgba(35, 24, 38, 0.94), rgba(22, 14, 25, 0.98));
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: clamp(26px, 5.5vw, 40px);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+    }
+
+    .letter-salutation {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 5.2vw, 2.25rem);
+      font-weight: 600;
+      margin: 0 0 20px;
+      color: var(--gold-spot);
+    }
+
+    .letter-paper p {
+      margin: 0 0 16px;
+      font-size: 15.8px;
+      line-height: 1.75;
+      color: #F4ECE1;
+    }
+
+    .letter-paper p:last-of-type {
+      margin-bottom: 24px;
+    }
+
+    .letter-sign {
+      padding-top: 18px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sign-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-style: italic;
+      color: var(--ink-cream);
+      line-height: 1.15;
+    }
+
+    .sign-role {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 3px;
+    }
+
+    .sign-date {
+      font-size: 13px;
+      color: var(--gold-spot);
+      font-weight: 600;
+    }
+
+    /* =========================================
+       SECRET HIDDEN PHOTO VAULT TRIGGER
+       ========================================= */
+    .secret-colophon {
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px dashed rgba(240, 185, 91, 0.22);
+      text-align: center;
+    }
+
+    .secret-note {
+      font-size: 14px;
+      color: var(--ink-muted);
+      max-width: 44ch;
+      margin: 0 auto 18px;
+    }
+
+    .vault-trigger {
+      appearance: none;
+      border: 1px solid rgba(240, 185, 91, 0.46);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(240, 185, 91, 0.16), rgba(29, 20, 32, 0.92));
+      color: var(--ink-cream);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 15px 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(240, 185, 91, 0.14);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .vault-trigger:hover {
+      border-color: var(--gold-spot);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(240, 185, 91, 0.24);
+    }
+
+    .vault-trigger:active {
+      transform: scale(0.97);
+    }
+
+    .shutter-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(240, 185, 91, 0.18);
+      border: 1px solid var(--gold-spot);
+      display: grid;
+      place-items: center;
+      color: var(--gold-spot);
+      flex-shrink: 0;
+    }
+
+    /* Toast notification for 433 MHz Easter Egg */
+    .signal-toast {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 60;
+      background: rgba(29, 20, 32, 0.96);
+      border: 1px solid var(--gold-spot);
+      color: var(--ink-cream);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .signal-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================
+       NATIVE MODAL DIALOG: HIDDEN PHOTO VAULT
+       ========================================= */
+    dialog.vault-dialog {
+      width: min(920px, calc(100vw - 24px));
+      max-height: calc(100dvh - 32px);
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-warm);
+      border-radius: 24px;
+      background: #171019;
+      color: var(--ink-cream);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(8, 5, 10, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .vault-inner {
+      padding: clamp(20px, 4vw, 32px);
+    }
+
+    .vault-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 22px;
+    }
+
+    .vault-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 4.8vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.12;
+      margin: 0 0 6px;
+      color: var(--gold-spot);
+    }
+
+    .vault-subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .close-dialog-btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: rgba(251, 245, 235, 0.06);
+      color: var(--ink-cream);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .close-dialog-btn:hover {
+      background: rgba(240, 185, 91, 0.16);
+      border-color: var(--gold-spot);
+    }
+
+    /* Curated Film Strip Grid inside the Secret Vault */
+    .film-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .film-frame {
+      margin: 0;
+      background: #211724;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .film-frame:hover {
+      border-color: var(--gold-spot);
+      transform: translateY(-2px);
+    }
+
+    .film-frame.wide {
+      grid-column: 1 / -1;
+    }
+
+    .film-photo-wrap {
+      position: relative;
+      background: #0D080E;
+      overflow: hidden;
+    }
+
+    .film-photo-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .film-frame:not(.wide) .film-photo-wrap img {
+      aspect-ratio: 3 / 4;
+      object-position: center top;
+    }
+
+    .film-frame.wide .film-photo-wrap img {
+      aspect-ratio: 16 / 10;
+      object-position: center center;
+    }
+
+    .film-caption {
+      padding: 13px 15px 15px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+    }
+
+    .film-num {
+      display: block;
+      font-size: 11.5px;
+      color: var(--gold-spot);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    /* Fullscreen Lightbox Dialog */
+    dialog.lightbox-dialog {
+      width: min(960px, calc(100vw - 20px));
+      max-height: calc(100dvh - 24px);
+      margin: auto;
+      padding: 14px;
+      border: 1px solid var(--border-warm);
+      border-radius: 20px;
+      background: #100A12;
+      color: var(--ink-cream);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+    }
+
+    .lightbox-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-counter {
+      font-size: 13px;
+      color: var(--gold-spot);
+      font-weight: 600;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 68dvh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      object-fit: contain;
+      background: #09060A;
+    }
+
+    .lightbox-cap {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      text-align: center;
+      max-width: 54ch;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 560px) {
+      .stats-pair {
+        grid-template-columns: 1fr;
+      }
+      .film-grid {
+        grid-template-columns: 1fr;
+      }
+      .film-frame.wide {
+        grid-column: auto;
+      }
+      .pill-btn span.hide-xs {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      #ambient-canvas {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Quiet floating bar shown after pressing the buzzer -->
+  <header class="top-bar" id="topBar" aria-label="Управление открыткой">
+    <div class="top-bar-group">
+      <button type="button" class="pill-btn" id="audioToggle" aria-pressed="false" aria-label="Включить или выключить новогоднюю мелодию">
+        <span class="sound-bars" id="soundBars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span id="audioLabel">Мелодия</span>
+      </button>
+    </div>
+    <div class="top-bar-group">
+      <button type="button" class="pill-btn pill-secret" id="topSecretBtn" aria-label="Открыть секретный фотоархив">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        <span class="hide-xs">Секретная плёнка</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Opening Stage with signature quiz buzzer -->
+  <section class="stage-intro" id="stageIntro" aria-label="Начало поздравления">
+    <p class="intro-kicker">Спецвыпуск для Светланы Счастливой · 2026 → 2027</p>
+    <h1 class="intro-title">Наш год в ритме квиза</h1>
+    <p class="intro-sub">
+      Один год, сотни песен, тысячи пойманных улыбок и одна большая благодарность, которую невозможно уместить в один слайд.
+    </p>
+
+    <div class="buzzer-stage">
+      <div class="vinyl-ring" aria-hidden="true"></div>
+      <button type="button" class="quiz-buzzer" id="startBuzzer">
+        <span class="buzzer-label">Нажми</span>
+        <span class="buzzer-sub">433 МГц · со звуком</span>
+      </button>
+    </div>
+
+    <p class="intro-hint">Нажми на кнопку, чтобы запустить мелодию и открыть итоги года</p>
+  </section>
+
+  <!-- Main Wrapped Year-in-Review -->
+  <main class="wrapped-main" id="wrappedMain">
+    <!-- Chapter 1 -->
+    <section class="chapter" aria-labelledby="ch1-title">
+      <h2 class="chapter-heading" id="ch1-title">С чего всё началось</h2>
+      <p class="chapter-lead">
+        Почти два года назад я впервые написал тебе — ещё осторожно, на «Вы», просто попросившись поснимать вечерний квиз. Тогда я даже не догадывался, как сильно этот день изменит мою жизнь.
+      </p>
+
+      <article class="origin-card">
+        <div class="origin-meta">
+          <span>25 января 2025 · 14:14</span>
+          <span>Самое первое сообщение</span>
+        </div>
+        <p class="origin-quote">
+          «Добрый день, я хочу быть фотографом вашего мероприятия на сегодня. Подскажите, пожалуйста, к какому времени надо подходить, в какое заведение и будут ли пожелания относительно моего внешнего вида :)»
+        </p>
+        <p class="origin-note">
+          А вечером того же дня я попросил «минут 10 на обработку — не хочу отправлять сырые снимки». С тех пор прошло почти два года, а желание делать для тебя по-настоящему круто стало только сильнее.
+        </p>
+      </article>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section class="chapter" aria-labelledby="ch2-title">
+      <h2 class="chapter-heading" id="ch2-title">Наш год в живых цифрах</h2>
+      <p class="chapter-lead">
+        Я заглянул в нашу переписку за два года — за каждой цифрой здесь игры, репетиции, ночные настройки и тёплые «благодарю» после финальных аплодисментов.
+      </p>
+
+      <div class="stats-showcase">
+        <div class="stat-hero-row">
+          <div class="stat-big-num" data-count="1961">1 961</div>
+          <div class="stat-title">сообщение между нами</div>
+          <p class="stat-desc">
+            И 1 548 из них — в одном 2026 году. Почти в четыре раза больше, чем в первый год знакомства: мы стали настоящей командой.
+          </p>
+        </div>
+
+        <div class="stats-pair">
+          <div class="stat-tile">
+            <div class="stat-tile-num" data-count="216">216</div>
+            <div class="stat-tile-label">дней на связи — больше половины года мы делали этот праздник вместе</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-num" data-count="190">190</div>
+            <div class="stat-tile-label">голосовых сообщений — почти 2 часа твоего живого голоса и идей</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-num">31+</div>
+            <div class="stat-tile-label">готовый фотоальбом и тысячи кадров, на которых люди по-настоящему счастливы</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-num" data-count="25">25</div>
+            <div class="stat-tile-label">радиокнопок для твоего авторского формата, кликер, ЦУП и перепаянная антенна</div>
+            <button type="button" class="signal-pill" id="signalEgg">
+              <span class="signal-dot" aria-hidden="true"></span>
+              <span>433 МГц · сигнал стабилен</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section class="chapter" aria-labelledby="ch3-title">
+      <h2 class="chapter-heading" id="ch3-title">Главные аккорды 2025–2026</h2>
+      <p class="chapter-lead">
+        Путь от первой съёмки «в стиле 90-х» до собственного кнопочного квиза и полной автоматизации зала.
+      </p>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <div class="timeline-date">1 января 2026 · 00:52</div>
+          <h3 class="timeline-title">Слова в новогоднюю ночь</h3>
+          <p class="timeline-body">
+            Твоё сообщение сразу после боя курантов — «Благодарю, что со мной. Ты очень крутой! У тебя превосходное будущее» — задало тон всему 2026-му.
+          </p>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-date">Весна 2026</div>
+          <h3 class="timeline-title">Рождение ЦУПа и «человека-осьминога»</h3>
+          <p class="timeline-body">
+            Своя программа Presenter поверх режима докладчика, умный кликер, плавный звук и твоя легендарная фраза про суперспособность успевать снимать, нажимать и ловить свет одновременно.
+          </p>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-date">Лето и сентябрь 2026</div>
+          <h3 class="timeline-title">Доверие и опора</h3>
+          <p class="timeline-body">
+            Твоё «ни пуха, ни пера» перед экзаменами, производственная практика в «Авангарде» под твоим крылом и новые крутые знакомства, которые появились у меня благодаря тебе.
+          </p>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-date">Ноябрь — декабрь 2026</div>
+          <h3 class="timeline-title">Собственный кнопочный формат</h3>
+          <p class="timeline-body">
+            25 кнопок, программа с защитой от «залипающих капитанов», новый пульт с экранчиком, порог громкости, бесшовный QR-ролик и твоё лучшее «Да блииин!! Ты ж гений!!».
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section class="chapter" aria-labelledby="ch4-title">
+      <h2 class="chapter-heading" id="ch4-title">Слова, которые я храню</h2>
+      <p class="chapter-lead">
+        Иногда одна короткая фраза после игры даёт сил больше, чем любые награды. Спасибо, что ты никогда не скупишься на тепло.
+      </p>
+
+      <div class="quotes-stack">
+        <blockquote class="liner-quote">
+          <p>«Благодарю, что со мной❤️ Люблю тебя🤗 ты очень крутой! У тебя превосходное будущее💝»</p>
+          <footer>1 января 2026, 00:52</footer>
+        </blockquote>
+
+        <blockquote class="liner-quote">
+          <p>«Блииин, твой профессионализм с каждым роликом всё выше и выше. Горжусь тобой»</p>
+          <footer>16 июня 2026</footer>
+        </blockquote>
+
+        <blockquote class="liner-quote">
+          <p>«Да блииин!! Ты ж гений!!»</p>
+          <footer>11 декабря 2026 — после обновления Presenter и QR-ролика</footer>
+        </blockquote>
+
+        <blockquote class="liner-quote">
+          <p>«Все по факту. Я каждый раз замечаю и горжусь твоим ростом и повышением уровня профессионализма»</p>
+          <footer>14 декабря 2026</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section class="chapter" aria-labelledby="ch5-title">
+      <div class="letter-paper">
+        <h2 class="letter-salutation" id="ch5-title">Дорогая Света, с наступающим 2027-м!</h2>
+        <p>
+          Когда я вспоминаю наш 2026 год, первое чувство — огромная, ни с чем не сравнимая благодарность. Ты впустила меня в свой проект, когда я просто пришёл на одну съёмку с камерой, — а сегодня рядом с тобой я вырос и как фотограф, и как видеограф, и как разработчик.
+        </p>
+        <p>
+          Спасибо тебе за то редкое, почти волшебное доверие, с которым ты принимаешь любую мою идею. Не каждый руководитель скажет: «Давай попробуем!», когда ему предлагают писать собственный софт для квиза, автоматизировать кликер и собирать формат с кнопками с нуля. Рядом с тобой не страшно придумывать смелое — потому что ты веришь в людей раньше, чем они сами в себя поверят.
+        </p>
+        <p>
+          Благодаря тебе в моей жизни появились потрясающие знакомства, постоянные заказы, уверенность в себе и дело, на которое всегда идёшь с улыбкой. Ты удивительным образом притягиваешь к себе светлых, живых людей — и полностью оправдываешь свою фамилию: рядом с тобой в зале правда становится счастливее.
+        </p>
+        <p>
+          В новом 2027 году я от всего сердца желаю тебе полных залов, аншлагов на корпоративах и регулярках, благодарных команд, которые поют в унисон, и техники, которая всегда слушается с первого нажатия. Пусть у тебя всегда хватает времени на отдых, на близких и на саму себя — чтобы твоя внутренняя батарейка никогда не садилась, а глаза светились так же ярко, как под светом софитов.
+        </p>
+        <p>
+          Спасибо, что ты есть в моей жизни. Обещаю и дальше ловить твои лучшие моменты в кадре и прикрывать технический тыл. С Новым годом, Света!
+        </p>
+
+        <div class="letter-sign">
+          <div>
+            <div class="sign-name">Твой Саша</div>
+            <div class="sign-role">фотограф, техник, разработчик и «человек-осьминог»</div>
+          </div>
+          <div class="sign-date">Декабрь 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden Backstage Photo Supplement -->
+    <footer class="secret-colophon" aria-label="Скрытое дополнение от фотографа">
+      <p class="secret-note">
+        P.S. У хорошего фотографа за кулисами всегда припрятана отдельная плёнка — кадры, на которых ты сама сияешь ярче любого софита.
+      </p>
+      <button type="button" class="vault-trigger" id="openVaultBtn">
+        <span class="shutter-badge" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </span>
+        <span>Проявить секретную плёнку · 7 кадров</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Toast for 433 MHz Easter Egg -->
+  <div class="signal-toast" id="signalToast" role="status" aria-live="polite"></div>
+
+  <!-- Secret Hidden Photo Archive Dialog (Native modal with light-dismiss) -->
+  <dialog class="vault-dialog" id="photoVault" closedby="any" aria-labelledby="vaultHeading">
+    <div class="vault-inner">
+      <div class="vault-header">
+        <div>
+          <h2 class="vault-title" id="vaultHeading">Секретная плёнка · Закулисье</h2>
+          <p class="vault-subtitle">Семь моих любимых кадров с тобой в этом году. Нажми на любой, чтобы рассмотреть ближе.</p>
+        </div>
+        <button type="button" class="close-dialog-btn" id="closeVaultBtn" aria-label="Закрыть фотоархив">&times;</button>
+      </div>
+
+      <div class="film-grid" id="filmGrid">
+        <figure class="film-frame wide" data-index="0" tabindex="0" role="button" aria-label="Открыть кадр 1 в полном размере">
+          <div class="film-photo-wrap">
+            <img src="photos/photo-4.jpg" alt="Света на сцене со спины с микрофоном и кликером в лучах софита" width="1400" height="934" fetchpriority="low" loading="lazy">
+          </div>
+          <figcaption class="film-caption">
+            <span class="film-num">Кадр 01</span>
+            Микрофон в правой, кликер в левой, софит за плечами — и весь зал в твоих руках.
+          </figcaption>
+        </figure>
+
+        <figure class="film-frame" data-index="1" tabindex="0" role="button" aria-label="Открыть кадр 2 в полном размере">
+          <div class="film-photo-wrap">
+            <img src="photos/photo-7.jpg" alt="Тёплый портрет Светы с микрофоном и кликером на фоне гирлянд" width="934" height="1400" fetchpriority="low" loading="lazy">
+          </div>
+          <figcaption class="film-caption">
+            <span class="film-num">Кадр 02</span>
+            Тот самый тёплый свет, за которым люди приходят на твои игры снова и снова.
+          </figcaption>
+        </figure>
+
+        <figure class="film-frame" data-index="2" tabindex="0" role="button" aria-label="Открыть кадр 3 в полном размере">
+          <div class="film-photo-wrap">
+            <img src="photos/photo-1.jpg" alt="Света с микрофоном раскинула руки в зале квиза Угадай мелодию" width="934" height="1400" fetchpriority="low" loading="lazy">
+          </div>
+          <figcaption class="film-caption">
+            <span class="film-num">Кадр 03</span>
+            Чистая энергия зала — когда ведущая проживает каждую мелодию вместе с гостями.
+          </figcaption>
+        </figure>
+
+        <figure class="film-frame" data-index="3" tabindex="0" role="button" aria-label="Открыть кадр 4 в полном размере">
+          <div class="film-photo-wrap">
+            <img src="photos/photo-5.jpg" alt="Света в чёрном платье с цветами и шарами I love you" width="934" height="1400" fetchpriority="low" loading="lazy">
+          </div>
+          <figcaption class="film-caption">
+            <span class="film-num">Кадр 04</span>
+            Сияющая, настоящая, окружённая любовью — пусть таким будет весь твой 2027-й.
+          </figcaption>
+        </figure>
+
+        <figure class="film-frame" data-index="4" tabindex="0" role="button" aria-label="Открыть кадр 5 в полном размере">
+          <div class="film-photo-wrap">
+            <img src="photos/photo-3.jpg" alt="Весёлый и дерзкий портрет Светы с микрофоном на игре" width="934" height="1400" fetchpriority="low" loading="lazy">
+          </div>
+          <figcaption class="film-caption">
+            <span class="film-num">Кадр 05</span>
+            Смелость, самоирония и харизма — главный секретный ингредиент, который не автоматизировать никаким кодом.
+          </figcaption>
+        </figure>
+
+        <figure class="film-frame wide" data-index="5" tabindex="0" role="button" aria-label="Открыть кадр 6 в полном размере">
+          <div class="film-photo-wrap">
+            <img src="photos/photo-2.jpg" alt="Света на сцене с победителями команды Приятные люди" width="1400" height="917" fetchpriority="low" loading="lazy">
+          </div>
+          <figcaption class="film-caption">
+            <span class="film-num">Кадр 06</span>
+            «Приятные люди» — это не просто название команды на экране, а весь круг, который ты собираешь вокруг себя.
+          </figcaption>
+        </figure>
+
+        <figure class="film-frame" data-index="6" tabindex="0" role="button" aria-label="Открыть кадр 7 в полном размере">
+          <div class="film-photo-wrap">
+            <img src="photos/photo-6.jpg" alt="Света в ярком хэллоуинском образе на тематическом квизе" width="934" height="1400" fetchpriority="low" loading="lazy">
+          </div>
+          <figcaption class="film-caption">
+            <span class="film-num">Кадр 07</span>
+            Любой образ, любая сцена — всегда на 100% в роли и на 100% своя.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Single-Photo Lightbox Dialog -->
+  <dialog class="lightbox-dialog" id="lightboxDialog" closedby="any" aria-label="Просмотр фотографии">
+    <div class="lightbox-stage">
+      <div class="lightbox-top">
+        <span class="lightbox-counter" id="lightboxCounter">1 / 7</span>
+        <button type="button" class="close-dialog-btn" id="closeLightboxBtn" aria-label="Закрыть просмотр">&times;</button>
+      </div>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <p class="lightbox-cap" id="lightboxCap"></p>
+      <div class="lightbox-nav">
+        <button type="button" class="pill-btn" id="prevPhotoBtn">Предыдущий</button>
+        <button type="button" class="pill-btn" id="nextPhotoBtn">Следующий</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================
+         1. WARM WEB AUDIO ENGINE
+            - Quiz button chime on unlock
+            - Gentle music-box holiday waltz loop
+            - Camera shutter click for secret photo vault
+         ========================================= */
+      let audioCtx = null;
+      let musicPlaying = false;
+      let melodyTimer = null;
+      let stepIndex = 0;
+
+      // Gentle, cozy winter music-box progression (original warm holiday waltz in F major / D minor)
+      const MELODY = [
+        { note: 523.25, bass: 174.61, dur: 0.72 }, // C5 / F3
+        { note: 659.25, bass: null,   dur: 0.36 }, // E5
+        { note: 587.33, bass: null,   dur: 0.36 }, // D5
+        { note: 523.25, bass: 196.00, dur: 0.72 }, // C5 / G3
+        { note: 440.00, bass: null,   dur: 0.72 }, // A4
+        { note: 493.88, bass: 146.83, dur: 0.72 }, // B4 / D3
+        { note: 523.25, bass: null,   dur: 0.36 }, // C5
+        { note: 587.33, bass: null,   dur: 0.36 }, // D5
+        { note: 659.25, bass: 130.81, dur: 1.08 }, // E5 / C3
+        { note: 587.33, bass: null,   dur: 0.36 }, // D5
+        { note: 523.25, bass: 174.61, dur: 0.72 }, // C5 / F3
+        { note: 440.00, bass: null,   dur: 0.36 }, // A4
+        { note: 392.00, bass: null,   dur: 0.36 }, // G4
+        { note: 440.00, bass: 233.08, dur: 0.72 }, // A4 / Bb3
+        { note: 523.25, bass: null,   dur: 0.72 }, // C5
+        { note: 440.00, bass: 174.61, dur: 1.44 }  // A4 / F3
+      ];
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playBellTone(freq, startTime, duration, volume, type) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.04);
+      }
+
+      function playQuizBuzzerChime() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Crisp quiz-show warm major arpeggio
+        playBellTone(523.25, now, 0.45, 0.14, 'triangle');
+        playBellTone(659.25, now + 0.08, 0.50, 0.14, 'triangle');
+        playBellTone(783.99, now + 0.16, 0.65, 0.15, 'sine');
+        playBellTone(1046.5, now + 0.25, 0.95, 0.12, 'sine');
+      }
+
+      function playShutterSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Short mechanical camera shutter click + tiny golden shimmer
+        const bufferSize = Math.floor(ctx.sampleRate * 0.055);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.22));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(2100, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+
+        playBellTone(880, now + 0.05, 0.45, 0.055, 'sine');
+        playBellTone(1318.5, now + 0.11, 0.55, 0.045, 'sine');
+      }
+
+      function scheduleNextNote() {
+        if (!musicPlaying || !audioCtx) return;
+        const item = MELODY[stepIndex % MELODY.length];
+        stepIndex += 1;
+
+        const now = audioCtx.currentTime;
+        // Music-box melody + soft octave harmonic
+        playBellTone(item.note, now, Math.max(0.75, item.dur * 1.4), 0.048, 'sine');
+        playBellTone(item.note * 2, now, 0.35, 0.014, 'sine');
+        if (item.bass) {
+          playBellTone(item.bass, now, 1.3, 0.032, 'triangle');
+        }
+
+        melodyTimer = window.setTimeout(scheduleNextNote, item.dur * 1000);
+      }
+
+      const audioToggle = document.getElementById('audioToggle');
+      const soundBars = document.getElementById('soundBars');
+      const audioLabel = document.getElementById('audioLabel');
+
+      function setMusicState(on) {
+        musicPlaying = on;
+        audioToggle.setAttribute('aria-pressed', String(on));
+        soundBars.classList.toggle('playing', on);
+        audioLabel.textContent = on ? 'Играет' : 'Без звука';
+
+        if (melodyTimer) {
+          clearTimeout(melodyTimer);
+          melodyTimer = null;
+        }
+        if (on) {
+          ensureAudio();
+          scheduleNextNote();
+        }
+      }
+
+      audioToggle.addEventListener('click', () => {
+        setMusicState(!musicPlaying);
+      });
+
+      /* =========================================
+         2. STAGE UNLOCK & NUMBER COUNT-UP
+         ========================================= */
+      const startBuzzer = document.getElementById('startBuzzer');
+      const stageIntro = document.getElementById('stageIntro');
+      const wrappedMain = document.getElementById('wrappedMain');
+      const topBar = document.getElementById('topBar');
+
+      function animateNumbers() {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const nodes = document.querySelectorAll('[data-count]');
+        nodes.forEach((el) => {
+          const target = Number(el.getAttribute('data-count'));
+          if (reduced || !target) return;
+          const duration = 1150;
+          const start = performance.now();
+          function tick(now) {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.round(target * eased);
+            el.textContent = val.toLocaleString('ru-RU');
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      startBuzzer.addEventListener('click', () => {
+        startBuzzer.classList.add('pressed');
+        playQuizBuzzerChime();
+
+        window.setTimeout(() => {
+          stageIntro.classList.add('unlocked');
+          wrappedMain.classList.add('revealed');
+          topBar.classList.add('visible');
+          setMusicState(true);
+          animateNumbers();
+        }, 220);
+      });
+
+      /* =========================================
+         3. 433 MHZ EASTER EGG TOAST
+         ========================================= */
+      const signalEgg = document.getElementById('signalEgg');
+      const signalToast = document.getElementById('signalToast');
+      let toastTimer = null;
+
+      signalEgg.addEventListener('click', () => {
+        const ctx = ensureAudio();
+        if (ctx) {
+          playBellTone(987.77, ctx.currentTime, 0.25, 0.08, 'triangle');
+          playBellTone(1318.51, ctx.currentTime + 0.08, 0.35, 0.08, 'sine');
+        }
+        signalToast.textContent = 'Сигнал 433 МГц пойман! Секретная плёнка с твоими фото спрятана в самом конце открытки.';
+        signalToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          signalToast.classList.remove('show');
+        }, 3800);
+      });
+
+      /* =========================================
+         4. SECRET PHOTO VAULT & LIGHTBOX DIALOGS
+            Using native <dialog closedby="any"> + Safari fallback
+         ========================================= */
+      const PHOTOS = [
+        { src: 'photos/photo-4.jpg', alt: 'Света на сцене со спины с микрофоном и кликером в лучах софита', cap: 'Микрофон в правой, кликер в левой, софит за плечами — и весь зал в твоих руках.' },
+        { src: 'photos/photo-7.jpg', alt: 'Тёплый портрет Светы с микрофоном и кликером на фоне гирлянд', cap: 'Тот самый тёплый свет, за которым люди приходят на твои игры снова и снова.' },
+        { src: 'photos/photo-1.jpg', alt: 'Света с микрофоном раскинула руки в зале квиза Угадай мелодию', cap: 'Чистая энергия зала — когда ведущая проживает каждую мелодию вместе с гостями.' },
+        { src: 'photos/photo-5.jpg', alt: 'Света в чёрном платье с цветами и шарами I love you', cap: 'Сияющая, настоящая, окружённая любовью — пусть таким будет весь твой 2027-й.' },
+        { src: 'photos/photo-3.jpg', alt: 'Весёлый и дерзкий портрет Светы с микрофоном на игре', cap: 'Смелость, самоирония и харизма — главный секретный ингредиент, который не автоматизировать никаким кодом.' },
+        { src: 'photos/photo-2.jpg', alt: 'Света на сцене с победителями команды Приятные люди', cap: '«Приятные люди» — это не просто название команды на экране, а весь круг, который ты собираешь вокруг себя.' },
+        { src: 'photos/photo-6.jpg', alt: 'Света в ярком хэллоуинском образе на тематическом квизе', cap: 'Любой образ, любая сцена — всегда на 100% в роли и на 100% своя.' }
+      ];
+
+      const photoVault = document.getElementById('photoVault');
+      const openVaultBtn = document.getElementById('openVaultBtn');
+      const topSecretBtn = document.getElementById('topSecretBtn');
+      const closeVaultBtn = document.getElementById('closeVaultBtn');
+
+      const lightboxDialog = document.getElementById('lightboxDialog');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCap = document.getElementById('lightboxCap');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+      const prevPhotoBtn = document.getElementById('prevPhotoBtn');
+      const nextPhotoBtn = document.getElementById('nextPhotoBtn');
+
+      let currentPhotoIndex = 0;
+
+      // Mandatory Safari fallback for <dialog closedby="any">
+      function attachLightDismissFallback(dialog) {
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          dialog.addEventListener('click', (event) => {
+            if (event.target !== dialog) return;
+            const rect = dialog.getBoundingClientRect();
+            const isDialogContent = (
+              rect.top <= event.clientY &&
+              event.clientY <= rect.top + rect.height &&
+              rect.left <= event.clientX &&
+              event.clientX <= rect.left + rect.width
+            );
+            if (isDialogContent) return;
+            dialog.close();
+          });
+        }
+      }
+
+      attachLightDismissFallback(photoVault);
+      attachLightDismissFallback(lightboxDialog);
+
+      function openVault() {
+        playShutterSound();
+        if (!photoVault.open) {
+          photoVault.showModal();
+        }
+      }
+
+      openVaultBtn.addEventListener('click', openVault);
+      topSecretBtn.addEventListener('click', openVault);
+      closeVaultBtn.addEventListener('click', () => photoVault.close());
+
+      function renderLightbox(index) {
+        currentPhotoIndex = (index + PHOTOS.length) % PHOTOS.length;
+        const item = PHOTOS[currentPhotoIndex];
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.alt;
+        lightboxCap.textContent = item.cap;
+        lightboxCounter.textContent = `${currentPhotoIndex + 1} / ${PHOTOS.length}`;
+      }
+
+      document.querySelectorAll('.film-frame').forEach((frame) => {
+        const trigger = () => {
+          const idx = Number(frame.getAttribute('data-index')) || 0;
+          renderLightbox(idx);
+          if (!lightboxDialog.open) {
+            lightboxDialog.showModal();
+          }
+        };
+        frame.addEventListener('click', trigger);
+        frame.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            trigger();
+          }
+        });
+      });
+
+      closeLightboxBtn.addEventListener('click', () => lightboxDialog.close());
+      prevPhotoBtn.addEventListener('click', () => renderLightbox(currentPhotoIndex - 1));
+      nextPhotoBtn.addEventListener('click', () => renderLightbox(currentPhotoIndex + 1));
+
+      lightboxDialog.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') renderLightbox(currentPhotoIndex - 1);
+        if (e.key === 'ArrowRight') renderLightbox(currentPhotoIndex + 1);
+      });
+
+      /* =========================================
+         5. SUBTLE STAGE BOKEH / GOLDEN SNOWFALL
+         ========================================= */
+      const canvas = document.getElementById('ambient-canvas');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (canvas && !prefersReduced) {
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let particles = [];
+        let rafId = null;
+
+        function resize() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+          const count = Math.min(44, Math.max(18, Math.floor(width / 28)));
+          particles = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.1 + 0.7,
+            vy: Math.random() * 0.38 + 0.14,
+            vx: (Math.random() - 0.5) * 0.22,
+            alpha: Math.random() * 0.45 + 0.12,
+            warm: Math.random() > 0.35
+          }));
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+          for (const p of particles) {
+            p.y += p.vy;
+            p.x += p.vx;
+            if (p.y > height + 8) {
+              p.y = -8;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -8) p.x = width + 8;
+            if (p.x > width + 8) p.x = -8;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.warm
+              ? `rgba(240, 185, 91, ${p.alpha})`
+              : `rgba(251, 245, 235, ${p.alpha * 0.7})`;
+            ctx.fill();
+          }
+          rafId = requestAnimationFrame(draw);
+        }
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          } else if (!document.hidden && !rafId) {
+            draw();
+          }
+        });
+        draw();
+      }
+    })();
+  </script>
+</body>
+</html>
